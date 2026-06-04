@@ -7,6 +7,9 @@ bin/
 .vscode/
 *.swp
 
+# Qwen Code internal skills
+.qwen/skills/
+
 # Local certs (generated)
 config/certs/*.pem
 config/certs/*.zip

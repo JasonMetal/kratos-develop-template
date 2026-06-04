@@ -33,7 +33,7 @@ func TestPingRoute(t *testing.T) {
 	if err := json.Unmarshal(body, &s); err != nil {
 		t.Fatalf("body %q: %v", body, err)
 	}
-	want := "Health check for Gin framework:init pong"
+	want := "Health check for Kratos framework: pong"
 	if s != want {
 		t.Fatalf("got %q want %q", s, want)
 	}

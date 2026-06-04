@@ -13,6 +13,6 @@ func RegisterPing(srv *khttp.Server) {
 		w := ctx.Response()
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(http.StatusOK)
-		return json.NewEncoder(w).Encode("Health check for Gin framework:init pong")
+		return json.NewEncoder(w).Encode("Health check for Kratos framework: pong")
 	})
 }

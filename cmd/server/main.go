@@ -34,7 +34,7 @@ var (
 
 func init() {
 	flag.StringVar(&Flagconfig, "conf", "./config", "config directory, eg: -conf ./config")
-	flag.StringVar(&Flagenv, "e", "", "env shorthand: local, prod, integration ??config/{env}")
+	flag.StringVar(&Flagenv, "e", "", "env shorthand: local, prod, integration → config/{env}")
 }
 
 func newApp(logger log.Logger, hs *http.Server, gs *grpc.Server) *kratos.App {

@@ -6,18 +6,23 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/JasonMetal/kratos-develop-template/internal/biz"
-
 	"github.com/spf13/cobra"
 )
 
-func newSavePageDataCronCmd(uc *biz.CrawlerUsecase) *cobra.Command {
+func newSavePageDataCronCmd() *cobra.Command {
 	var daemon bool
 	cmd := &cobra.Command{
 		Use:   "savePageDataCron",
 		Short: "爬数据入库",
 		Long:  "抓取并入库（单次运行）。--daemon 与 gin crawlerLogic 一样按 cron 循环",
 		RunE: func(cmd *cobra.Command, args []string) error {
+			bc, cleanup, err := loadBootstrap()
+			if err != nil {
+				return err
+			}
+			defer cleanup()
+
+			uc := createCrawlerUsecase(bc)
 			if daemon {
 				ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 				defer stop()

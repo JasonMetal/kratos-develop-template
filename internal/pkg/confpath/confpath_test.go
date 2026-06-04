@@ -15,8 +15,8 @@ func TestResolve(t *testing.T) {
 		t.Fatal("could not find project root")
 	}
 
-	want := filepath.Join(projectRoot, "config", "local")
-	if got := Resolve("./config", "local"); got != want {
+	want := filepath.Join(projectRoot, "configs", "local")
+	if got := Resolve("./configs", "local"); got != want {
 		t.Fatalf("got %q want %q", got, want)
 	}
 
@@ -26,10 +26,10 @@ func TestResolve(t *testing.T) {
 		t.Fatalf("expected absolute path, got %q", got)
 	}
 
-	// Empty inputs should return absolute config path
-	wantConfig := filepath.Join(projectRoot, "config")
-	if got := Resolve("", ""); got != wantConfig {
-		t.Fatalf("got %q want %q", got, wantConfig)
+	// Empty inputs should return absolute configs path
+	wantConfigs := filepath.Join(projectRoot, "configs")
+	if got := Resolve("", ""); got != wantConfigs {
+		t.Fatalf("got %q want %q", got, wantConfigs)
 	}
 }
 
@@ -40,7 +40,7 @@ func TestResolveEnv(t *testing.T) {
 	}
 
 	// Test env-based resolution
-	want := filepath.Join(projectRoot, "config", "prod")
+	want := filepath.Join(projectRoot, "configs", "prod")
 	if got := Resolve("", "prod"); got != want {
 		t.Fatalf("got %q want %q", got, want)
 	}
@@ -54,12 +54,12 @@ func TestMakeAbsolute(t *testing.T) {
 	}
 
 	// Relative paths should become absolute
-	got := makeAbsolute("./config")
+	got := makeAbsolute("./configs")
 	if !filepath.IsAbs(got) {
 		t.Fatalf("expected absolute path, got %q", got)
 	}
-	if !strings.HasSuffix(got, "config") {
-		t.Fatalf("expected path to end with 'config', got %q", got)
+	if !strings.HasSuffix(got, "configs") {
+		t.Fatalf("expected path to end with 'configs', got %q", got)
 	}
 }
 

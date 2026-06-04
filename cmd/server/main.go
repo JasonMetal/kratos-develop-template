@@ -33,7 +33,7 @@ var (
 )
 
 func init() {
-	flag.StringVar(&Flagconfig, "conf", "./config", "config directory, eg: -conf ./config")
+	flag.StringVar(&Flagconfig, "conf", "./configs", "config directory, eg: -conf ./configs")
 	flag.StringVar(&Flagenv, "e", "", "env shorthand: local, prod, integration → config/{env}")
 }
 

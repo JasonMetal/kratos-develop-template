@@ -94,7 +94,11 @@ go build -o bin/server ./cmd/server/
 # Linux / macOS
 make generate && make wire && make build
 
-# 运行（默认 MySQL/Redis/Kafka/RabbitMQ 均为 enabled:false，无需依赖即可启动）
+# 使用 kratos 工具运行（推荐，自动处理工作目录和热重载）
+kratos run -- -conf ./config -e local
+kratos run -- -conf ./config -e prod
+
+# 直接运行二进制
 ./bin/server -conf=./config
 
 # 指定环境配置（-e 或 --env，加载 config/{env}/config.yaml）
@@ -112,6 +116,10 @@ go build -o bin/task ./cmd/task/
 ./bin/task savePageDataCron                        # 爬数据入库（单次运行）
 ./bin/task savePageDataCron --daemon               # 按 cron 循环运行
 ./bin/task savePageDataCron -e prod --daemon       # 生产环境循环爬取
+
+# 使用 kratos run 运行 task
+kratos run -- -conf ./config -e local savePageData
+kratos run -- -conf ./config -e prod savePageDataCron --daemon
 ```
 
 默认 HTTP 端口 `8989`（与原 Gin 项目一致），Hello 接口：`GET http://127.0.0.1:8989/test`

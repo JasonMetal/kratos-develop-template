@@ -15,7 +15,7 @@ import (
 
 func init() {
 	// Register flags on rootCmd so cobra recognizes them
-	rootCmd.PersistentFlags().StringVarP(&flagconf, "conf", "c", "./config", "config directory, eg: -conf ./config")
+	rootCmd.PersistentFlags().StringVarP(&flagconf, "conf", "c", "./configs", "config directory, eg: -conf ./configs")
 	rootCmd.PersistentFlags().StringVarP(&flagenv, "e", "e", "", "env shorthand (Gin parity): local, prod, integration → config/{env}")
 	rootCmd.PersistentFlags().StringVar(&flagenv, "env", "", "alias for -e")
 

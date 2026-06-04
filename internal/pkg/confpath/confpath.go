@@ -3,24 +3,39 @@ package confpath
 import (
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
 // Resolve picks the config directory (Gin -e local|prod parity via -conf or -e).
 // Always returns an absolute path — safe for kratos run which changes working directory.
 func Resolve(confDir, env string) string {
+	// Normalize legacy "config" → "configs"
+	if confDir != "" {
+		confDir = normalizeConfigDirName(confDir)
+	}
+
 	if env != "" {
 		// If confDir was provided, join env with it
 		if confDir != "" {
 			return makeAbsolute(filepath.Join(confDir, env))
 		}
-		// Default: config/{env} relative to project root
-		return makeAbsolute(filepath.Join("config", env))
+		// Default: configs/{env} relative to project root
+		return makeAbsolute(filepath.Join("configs", env))
 	}
 	if confDir == "" {
-		return makeAbsolute("./config")
+		return makeAbsolute("./configs")
 	}
 	return makeAbsolute(confDir)
+}
+
+// normalizeConfigDirName replaces legacy "config" with "configs".
+func normalizeConfigDirName(dir string) string {
+	base := filepath.Base(dir)
+	if strings.EqualFold(base, "config") {
+		return filepath.Join(filepath.Dir(dir), "configs")
+	}
+	return dir
 }
 
 // makeAbsolute converts a relative path to absolute by finding the project root (go.mod).
@@ -43,6 +58,14 @@ func makeAbsolute(path string) string {
 			return candidate
 		}
 	}
+	// Try from the source file location (this package is in internal/pkg/confpath)
+	srcRoot := findProjectRootFromSource()
+	if srcRoot != "" {
+		candidate := filepath.Join(srcRoot, path)
+		if _, err := os.Stat(candidate); err == nil {
+			return candidate
+		}
+	}
 	// Last resort: just make it absolute from cwd
 	abs, _ := filepath.Abs(path)
 	return abs
@@ -54,6 +77,11 @@ func findProjectRoot() string {
 	if err != nil {
 		return ""
 	}
+	return searchUpForGoMod(dir)
+}
+
+// searchUpForGoMod walks up the directory tree looking for go.mod.
+func searchUpForGoMod(dir string) string {
 	for {
 		if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
 			return dir
@@ -63,6 +91,25 @@ func findProjectRoot() string {
 			break
 		}
 		dir = parent
+	}
+	return ""
+}
+
+// findProjectRootFromSource uses the location of this source file to find project root.
+// This works even when the working directory is completely different.
+func findProjectRootFromSource() string {
+	_, filename, _, ok := runtime.Caller(0)
+	if !ok {
+		return ""
+	}
+	// This file is at internal/pkg/confpath/confpath.go
+	// Go up 4 levels to project root
+	dir := filepath.Dir(filename) // internal/pkg/confpath
+	dir = filepath.Dir(dir)       // internal/pkg
+	dir = filepath.Dir(dir)       // internal
+	dir = filepath.Dir(dir)       // project root
+	if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+		return dir
 	}
 	return ""
 }

@@ -11,12 +11,12 @@ bin/
 .qwen/skills/
 
 # Local certs (generated)
-config/certs/*.pem
-config/certs/*.zip
+configs/certs/*.pem
+configs/certs/*.zip
 
 # Local config (may contain secrets)
 # NOTE: environment configs are now tracked; only config.yaml (potential secrets) is ignored
-config/config.yaml
+configs/config.yaml
 
 # Dependencies
 vendor/

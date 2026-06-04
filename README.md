@@ -170,7 +170,29 @@ docker run -p 8000:8000 -p 9000:9000 kratos-develop-template:latest
 
 ## 配置说明
 
-编辑 `config/config.yaml`:
+### 环境配置
+
+项目支持多环境配置，通过 `-e` 或 `--env` 指定：
+
+| 环境 | 配置目录 | 说明 |
+|------|----------|------|
+| `local` | `config/local/` | 本地开发（默认） |
+| `bvt` | `config/bvt/` | 构建验证测试 |
+| `test` | `config/test/` | 测试环境 |
+| `prod` | `config/prod/` | 生产环境 |
+| `integration` | `config/integration/` | 集成测试（kafka/rabbitmq enabled） |
+
+```bash
+# 加载指定环境配置
+./bin/server -e local
+./bin/server -e prod
+./bin/task -e local savePageData
+./bin/task -c /path/to/config -e test savePageDataCron --daemon
+```
+
+### 配置项示例
+
+编辑 `config/config.yaml` 或对应环境的配置：
 
 ```yaml
 server:

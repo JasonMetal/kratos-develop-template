@@ -4,7 +4,7 @@ import (
 	"log"
 	"sync"
 
-	"kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
 
 	amqp "github.com/rabbitmq/amqp091-go"
 )

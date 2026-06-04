@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"kratos-develop-template/internal/biz"
+	"github.com/JasonMetal/kratos-develop-template/internal/biz"
 
 	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"

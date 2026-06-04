@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"kratos-develop-template/internal/server"
+	"github.com/JasonMetal/kratos-develop-template/internal/server"
 
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
 )

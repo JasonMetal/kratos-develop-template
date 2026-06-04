@@ -9,7 +9,7 @@ import (
 	"runtime"
 	"time"
 
-	"kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
 
 	"github.com/robfig/cron/v3"
 )

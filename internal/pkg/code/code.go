@@ -6,15 +6,7 @@
 // Each module gets a range of 50 codes. HTTP status codes are mapped
 // in the biz/errors.go or service layer.
 //
-// ┌──────────────────────┬──────────┐
-// │ Module               │ Range    │
-// ├──────────────────────┼──────────┤
-// │ Auth                 │ 10001-   │
-// │ User                 │ 10101-   │
-// │ Kafka                │ 20001-   │
-// │ RabbitMQ             │ 30001-   │
-// └──────────────────────┴──────────┴
-package code
+// ┌──────────────────────┬──────────�?// �?Module               �?Range    �?// ├──────────────────────┼──────────�?// �?Auth                 �?10001-   �?// �?User                 �?10101-   �?// �?Kafka                �?20001-   �?// �?RabbitMQ             �?30001-   �?// └──────────────────────┴──────────�?package code
 
 //go:generate go run gen.go
 
@@ -42,7 +34,7 @@ const (
 	ErrUnauthorized
 )
 
-// Auth errors (10001-10050) — alias for readability
+// Auth errors (10001-10050) �?alias for readability
 const (
 	ErrAuthMissing       = ErrToken
 	ErrAuthInvalid       = ErrAuthFailed
@@ -66,14 +58,7 @@ const (
 	ErrRabbitMQConsume
 )
 
-// ┌─────────────────────────────────────────────────────────────┐
-// │ 新增业务错误码：按模块分组，每组 50 个起始值，永不冲突      │
-// │ 示例：                                                       │
-// │  User 模块:    iota + 10101                                  │
-// │  Order 模块:   iota + 10201                                  │
-// │  Payment 模块: iota + 10301                                  │
-// └─────────────────────────────────────────────────────────────┘
-//
+// ┌─────────────────────────────────────────────────────────────�?// �?新增业务错误码：按模块分组，每组 50 个起始值，永不冲突      �?// �?示例�?                                                      �?// �? User 模块:    iota + 10101                                  �?// �? Order 模块:   iota + 10201                                  �?// �? Payment 模块: iota + 10301                                  �?// └─────────────────────────────────────────────────────────────�?//
 // User errors (10101-10150)
 // const (
 // 	ErrUserNotFound int = iota + 10101

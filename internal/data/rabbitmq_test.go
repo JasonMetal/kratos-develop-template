@@ -3,7 +3,7 @@ package data
 import (
 	"testing"
 
-	"kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
 )
 
 func TestNewRabbitMQProducer_Disabled(t *testing.T) {

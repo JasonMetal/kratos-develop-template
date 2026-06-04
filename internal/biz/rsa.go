@@ -7,8 +7,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"kratos-develop-template/internal/conf"
-	rsapkg "kratos-develop-template/internal/pkg/rsa"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
+	rsapkg "github.com/JasonMetal/kratos-develop-template/internal/pkg/rsa"
 )
 
 // RsaUsecase generates and packages RSA key files.

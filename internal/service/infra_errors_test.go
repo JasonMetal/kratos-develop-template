@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"kratos-develop-template/internal/pkg/code"
-	pkgerrors "kratos-develop-template/internal/pkg/errors"
+	"github.com/JasonMetal/kratos-develop-template/internal/pkg/code"
+	pkgerrors "github.com/JasonMetal/kratos-develop-template/internal/pkg/errors"
 )
 
 func TestMapKafkaErr(t *testing.T) {

@@ -5,8 +5,8 @@ import (
 	"os"
 	"time"
 
-	"kratos-develop-template/internal/conf"
-	rsapkg "kratos-develop-template/internal/pkg/rsa"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
+	rsapkg "github.com/JasonMetal/kratos-develop-template/internal/pkg/rsa"
 )
 
 // AuthCheckResult is the token verification payload (gin RespCheckData).
@@ -55,13 +55,13 @@ func NewAuthUsecase(app *conf.App) (*AuthUsecase, error) {
 // VerifyToken validates token and performs encrypt/decrypt round-trip like gin authLogic.
 func (uc *AuthUsecase) VerifyToken(ctx context.Context, token string) (*AuthCheckResult, error) {
 	now := time.Now().UnixMilli()
-	res := &AuthCheckResult{NowTime: now, Description: "验证失败！"}
+	res := &AuthCheckResult{NowTime: now, Description: "验证失败�?}
 
 	if token != uc.authToken {
 		return res, nil
 	}
 	if len(uc.privatePEM) == 0 || len(uc.publicPEM) == 0 {
-		res.Description = "密钥文件未配置或不存在"
+		res.Description = "密钥文件未配置或不存�?
 		return res, nil
 	}
 
@@ -72,12 +72,12 @@ func (uc *AuthUsecase) VerifyToken(ctx context.Context, token string) (*AuthChec
 	}
 	plain, err := rsapkg.Decrypt(ciphertext, uc.privatePEM)
 	if err != nil {
-		res.Description = "抱歉，解密失败，无法通过验证！！！"
+		res.Description = "抱歉，解密失败，无法通过验证！！�?
 		return res, nil
 	}
 	if string(plain) == uc.authToken {
 		res.Result = true
-		res.Description = "恭喜Token验证成功！"
+		res.Description = "恭喜Token验证成功�?
 	}
 	return res, nil
 }

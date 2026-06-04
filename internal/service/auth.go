@@ -8,9 +8,9 @@ import (
 	"net/url"
 	"strings"
 
-	pb "kratos-develop-template/api/auth/v1"
-	"kratos-develop-template/internal/biz"
-	"kratos-develop-template/internal/conf"
+	pb "github.com/JasonMetal/kratos-develop-template/api/auth/v1"
+	"github.com/JasonMetal/kratos-develop-template/internal/biz"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
 )
 
 type AuthService struct {

@@ -1,14 +1,14 @@
 package server
 
 import (
-	authpb "kratos-develop-template/api/auth/v1"
-	hellopb "kratos-develop-template/api/hello/v1"
-	kafkapb "kratos-develop-template/api/kafka/v1"
-	rsapb "kratos-develop-template/api/rsa/v1"
-	rabbitmqpb "kratos-develop-template/api/rabbitmq/v1"
-	"kratos-develop-template/internal/conf"
-	"kratos-develop-template/internal/middleware"
-	"kratos-develop-template/internal/service"
+	authpb "github.com/JasonMetal/kratos-develop-template/api/auth/v1"
+	hellopb "github.com/JasonMetal/kratos-develop-template/api/hello/v1"
+	kafkapb "github.com/JasonMetal/kratos-develop-template/api/kafka/v1"
+	rsapb "github.com/JasonMetal/kratos-develop-template/api/rsa/v1"
+	rabbitmqpb "github.com/JasonMetal/kratos-develop-template/api/rabbitmq/v1"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/middleware"
+	"github.com/JasonMetal/kratos-develop-template/internal/service"
 
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/go-kratos/kratos/v2/middleware/logging"

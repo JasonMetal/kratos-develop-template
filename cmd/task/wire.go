@@ -5,8 +5,8 @@
 package main
 
 import (
-	"kratos-develop-template/internal/conf"
-	"kratos-develop-template/internal/data"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/data"
 
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/google/wire"

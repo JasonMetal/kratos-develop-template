@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	pb "kratos-develop-template/api/hello/v1"
-	"kratos-develop-template/internal/biz"
+	pb "github.com/JasonMetal/kratos-develop-template/api/hello/v1"
+	"github.com/JasonMetal/kratos-develop-template/internal/biz"
 )
 
 type HelloService struct {

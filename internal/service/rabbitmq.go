@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 
-	pb "kratos-develop-template/api/rabbitmq/v1"
-	"kratos-develop-template/internal/biz"
+	pb "github.com/JasonMetal/kratos-develop-template/api/rabbitmq/v1"
+	"github.com/JasonMetal/kratos-develop-template/internal/biz"
 
 )
 

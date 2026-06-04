@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	stdhttp "net/http"
 
-	hellopb "kratos-develop-template/api/hello/v1"
+	hellopb "github.com/JasonMetal/kratos-develop-template/api/hello/v1"
 
 	kerrors "github.com/go-kratos/kratos/v2/errors"
 	"github.com/go-kratos/kratos/v2/transport/http"
@@ -54,7 +54,7 @@ func ErrorEncoder(w stdhttp.ResponseWriter, r *stdhttp.Request, err error) {
 		Data:    map[string]interface{}{},
 	}
 	if body.Message == "" {
-		body.Message = "服务器繁忙，请稍后再试"
+		body.Message = "服务器繁忙，请稍后再�?
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("web-srv", "go")

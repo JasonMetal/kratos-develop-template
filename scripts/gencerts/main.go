@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	rsapkg "kratos-develop-template/internal/pkg/rsa"
+	rsapkg "github.com/JasonMetal/kratos-develop-template/internal/pkg/rsa"
 )
 
 func main() {

@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"kratos-develop-template/internal/service"
+	"github.com/JasonMetal/kratos-develop-template/internal/service"
 
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
 )

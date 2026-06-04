@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"kratos-develop-template/internal/biz"
+	"github.com/JasonMetal/kratos-develop-template/internal/biz"
 
 	"github.com/IBM/sarama"
 )

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"kratos-develop-template/internal/biz"
-	"kratos-develop-template/internal/data"
+	"github.com/JasonMetal/kratos-develop-template/internal/biz"
+	"github.com/JasonMetal/kratos-develop-template/internal/data"
 )
 
 func TestRabbitMQ_SendPeekAndQueueInfo(t *testing.T) {

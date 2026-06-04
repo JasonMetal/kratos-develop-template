@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
 )
 
 func TestCrawlerUsecase_fetchCrawlAPIs(t *testing.T) {

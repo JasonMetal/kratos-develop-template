@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"kratos-develop-template/internal/biz"
+	"github.com/JasonMetal/kratos-develop-template/internal/biz"
 )
 
 type rabbitmqRepo struct {

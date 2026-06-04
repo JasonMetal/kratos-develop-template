@@ -1,4 +1,4 @@
-module kratos-develop-template
+module github.com/JasonMetal/kratos-develop-template
 
 go 1.25.0
 

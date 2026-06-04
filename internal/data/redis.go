@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
 
 	redis "github.com/redis/go-redis/v9"
 )

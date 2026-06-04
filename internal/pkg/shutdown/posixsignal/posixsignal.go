@@ -6,7 +6,7 @@
 package posixsignal
 
 import (
-	"kratos-develop-template/internal/pkg/shutdown"
+	"github.com/JasonMetal/kratos-develop-template/internal/pkg/shutdown"
 	"os"
 	"os/signal"
 	"syscall"

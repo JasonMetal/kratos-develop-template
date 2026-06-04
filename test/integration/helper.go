@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"kratos-develop-template/internal/conf"
-	rsapkg "kratos-develop-template/internal/pkg/rsa"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
+	rsapkg "github.com/JasonMetal/kratos-develop-template/internal/pkg/rsa"
 
 	"github.com/go-kratos/kratos/v2/config"
 	"github.com/go-kratos/kratos/v2/config/file"

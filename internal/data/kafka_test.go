@@ -4,7 +4,7 @@ import (
 	"io"
 	"testing"
 
-	"kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
 
 	"github.com/go-kratos/kratos/v2/log"
 )

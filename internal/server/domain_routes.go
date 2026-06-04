@@ -3,9 +3,9 @@ package server
 import (
 	"strings"
 
-	authpb "kratos-develop-template/api/auth/v1"
-	rsapb "kratos-develop-template/api/rsa/v1"
-	"kratos-develop-template/internal/service"
+	authpb "github.com/JasonMetal/kratos-develop-template/api/auth/v1"
+	rsapb "github.com/JasonMetal/kratos-develop-template/api/rsa/v1"
+	"github.com/JasonMetal/kratos-develop-template/internal/service"
 
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
 )

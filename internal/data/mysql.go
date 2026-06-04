@@ -5,7 +5,7 @@ import (
 	"log"
 	"time"
 
-	"kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
 
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"

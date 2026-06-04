@@ -1,8 +1,8 @@
 package service
 
 import (
-	"kratos-develop-template/internal/pkg/code"
-	"kratos-develop-template/internal/pkg/errors"
+	"github.com/JasonMetal/kratos-develop-template/internal/pkg/code"
+	"github.com/JasonMetal/kratos-develop-template/internal/pkg/errors"
 )
 
 // mapInfraErr maps broker/client failures to business error codes.

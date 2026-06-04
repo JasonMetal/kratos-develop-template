@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"kratos-develop-template/internal/conf"
-	rsapkg "kratos-develop-template/internal/pkg/rsa"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
+	rsapkg "github.com/JasonMetal/kratos-develop-template/internal/pkg/rsa"
 )
 
 func TestAuthUsecase_VerifyToken(t *testing.T) {

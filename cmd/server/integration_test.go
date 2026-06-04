@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	pkgotel "kratos-develop-template/internal/pkg/otel"
-	"kratos-develop-template/test/integration"
+	pkgotel "github.com/JasonMetal/kratos-develop-template/internal/pkg/otel"
+	"github.com/JasonMetal/kratos-develop-template/test/integration"
 
 	"github.com/go-kratos/kratos/v2/log"
 )

@@ -6,7 +6,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	hellopb "kratos-develop-template/api/hello/v1"
+	hellopb "github.com/JasonMetal/kratos-develop-template/api/hello/v1"
 
 	"github.com/go-kratos/kratos/v2/errors"
 )

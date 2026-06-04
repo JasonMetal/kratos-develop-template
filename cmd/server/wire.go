@@ -5,11 +5,11 @@
 package main
 
 import (
-	"kratos-develop-template/internal/biz"
-	"kratos-develop-template/internal/conf"
-	"kratos-develop-template/internal/data"
-	"kratos-develop-template/internal/server"
-	"kratos-develop-template/internal/service"
+	"github.com/JasonMetal/kratos-develop-template/internal/biz"
+	"github.com/JasonMetal/kratos-develop-template/internal/conf"
+	"github.com/JasonMetal/kratos-develop-template/internal/data"
+	"github.com/JasonMetal/kratos-develop-template/internal/server"
+	"github.com/JasonMetal/kratos-develop-template/internal/service"
 
 	"github.com/go-kratos/kratos/v2"
 	"github.com/go-kratos/kratos/v2/log"

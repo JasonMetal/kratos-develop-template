@@ -19,8 +19,8 @@ import (
 
 // Setup installs the global TracerProvider (call once before servers start).
 // Exporter selection:
-//   - OTEL_EXPORTER_OTLP_ENDPOINT set â†?OTLP/HTTP (Jaeger, Tempo, Collector, etc.)
-//   - otherwise â†?stdout (pretty-print spans for local dev)
+//   - OTEL_EXPORTER_OTLP_ENDPOINT set -> OTLP/HTTP (Jaeger, Tempo, Collector, etc.)
+//   - otherwise -> stdout (pretty-print spans for local dev)
 func Setup(ctx context.Context, serviceName string) (shutdown func(context.Context) error, err error) {
 	if serviceName == "" {
 		serviceName = "kratos-develop-template"

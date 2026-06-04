@@ -22,7 +22,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Bootstrap �?Kratos 启动时加载的完整配置
+// Bootstrap 是 Kratos 启动时加载的完整配置
 type Bootstrap struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Server        *Server                `protobuf:"bytes,1,opt,name=server,proto3" json:"server,omitempty"`
@@ -565,7 +565,8 @@ func (x *Data) GetRabbitmq() *RabbitMQ {
 
 type Database struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
-	Enabled         bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"` // false 时跳过连接（便于本地�?MySQL 启动�?	Driver          string                 `protobuf:"bytes,2,opt,name=driver,proto3" json:"driver,omitempty"`    // mysql
+	Enabled         bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"` // false 时跳过连接（便于本地无 MySQL 启动）
+	Driver          string                 `protobuf:"bytes,2,opt,name=driver,proto3" json:"driver,omitempty"`    // mysql
 	Source          string                 `protobuf:"bytes,3,opt,name=source,proto3" json:"source,omitempty"`    // DSN
 	MaxIdleConns    int32                  `protobuf:"varint,4,opt,name=max_idle_conns,json=maxIdleConns,proto3" json:"max_idle_conns,omitempty"`
 	MaxOpenConns    int32                  `protobuf:"varint,5,opt,name=max_open_conns,json=maxOpenConns,proto3" json:"max_open_conns,omitempty"`
@@ -998,7 +999,7 @@ const file_internal_conf_conf_proto_rawDesc = "" +
 	"\rexchange_type\x18\x04 \x01(\tR\fexchangeType\x12\x1f\n" +
 	"\vrouting_key\x18\x05 \x01(\tR\n" +
 	"routingKey\x12\x18\n" +
-	"\adurable\x18\x06 \x01(\bR\adurableB,Z*kratos-develop-template/internal/conf;confb\x06proto3"
+	"\adurable\x18\x06 \x01(\bR\adurableBBZ@github.com/JasonMetal/kratos-develop-template/internal/conf;confb\x06proto3"
 
 var (
 	file_internal_conf_conf_proto_rawDescOnce sync.Once

@@ -34,7 +34,7 @@ var (
 
 func init() {
 	flag.StringVar(&Flagconfig, "conf", "./config", "config directory, eg: -conf ./config")
-	flag.StringVar(&Flagenv, "e", "", "env shorthand: local, prod, integration â†?config/{env}")
+	flag.StringVar(&Flagenv, "e", "", "env shorthand: local, prod, integration ??config/{env}")
 }
 
 func newApp(logger log.Logger, hs *http.Server, gs *grpc.Server) *kratos.App {
@@ -83,7 +83,7 @@ func main() {
 
 	confDir := confpath.Resolve(Flagconfig, Flagenv)
 	if Flagenv != "" {
-		fmt.Printf("using config env %q â†?%s\n", Flagenv, confDir)
+		fmt.Printf("using config env %q ??%s\n", Flagenv, confDir)
 	}
 	c := config.New(
 		config.WithSource(

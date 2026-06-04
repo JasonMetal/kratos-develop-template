@@ -21,7 +21,7 @@ var (
 
 func init() {
 	flag.StringVar(&flagconf, "conf", "./config", "config directory, eg: -conf ./config")
-	flag.StringVar(&flagenv, "e", "", "env shorthand (Gin parity): local, prod, integration â†?config/{env}")
+	flag.StringVar(&flagenv, "e", "", "env shorthand (Gin parity): local, prod, integration ??config/{env}")
 	rootCmd.PersistentFlags().StringVar(&flagenv, "env", "", "alias for -e")
 }
 
@@ -29,7 +29,7 @@ func main() {
 	flag.Parse()
 	confDir := confpath.Resolve(flagconf, flagenv)
 	if flagenv != "" {
-		fmt.Printf("using config env %q â†?%s\n", flagenv, confDir)
+		fmt.Printf("using config env %q ??%s\n", flagenv, confDir)
 	}
 
 	logger := log.NewStdLogger(os.Stdout)

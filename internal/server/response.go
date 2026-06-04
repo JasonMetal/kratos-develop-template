@@ -54,7 +54,7 @@ func ErrorEncoder(w stdhttp.ResponseWriter, r *stdhttp.Request, err error) {
 		Data:    map[string]interface{}{},
 	}
 	if body.Message == "" {
-		body.Message = "服务器繁忙，请稍后再�?
+		body.Message = "服务器繁忙，请稍后再试"
 	}
 	w.Header().Set("Content-Type", "application/json")
 	w.Header().Set("web-srv", "go")

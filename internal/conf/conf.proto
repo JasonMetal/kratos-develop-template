@@ -4,7 +4,7 @@ package kratos_develop_template.internal.conf.v1;
 
 import "google/protobuf/duration.proto";
 
-option go_package = "kratos-develop-template/internal/conf;conf";
+option go_package = "github.com/JasonMetal/kratos-develop-template/internal/conf;conf";
 
 // Bootstrap 是 Kratos 启动时加载的完整配置
 message Bootstrap {

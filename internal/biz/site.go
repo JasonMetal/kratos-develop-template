@@ -4,7 +4,8 @@ import (
 	"context"
 )
 
-// Site 代表一个站点配�?type Site struct {
+// Site 代表一个站点配置
+type Site struct {
 	Name string
 	URL  string
 }

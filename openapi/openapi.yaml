@@ -6,19 +6,6 @@ info:
     title: ""
     version: 0.0.1
 paths:
-    /ping:
-        get:
-            tags:
-                - Health
-            summary: Gin-compatible health check (raw JSON string body)
-            operationId: Ping
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                type: string
     /auth/test-auth:
         get:
             tags:

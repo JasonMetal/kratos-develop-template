@@ -15,12 +15,8 @@ config/certs/*.pem
 config/certs/*.zip
 
 # Local config (may contain secrets)
+# NOTE: environment configs are now tracked; only config.yaml (potential secrets) is ignored
 config/config.yaml
-config/local/
-config/bvt/
-config/test/
-config/prod/
-config/integration/
 
 # Dependencies
 vendor/

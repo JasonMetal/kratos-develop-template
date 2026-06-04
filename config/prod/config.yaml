@@ -1,0 +1,55 @@
+# Production example (Gin: -e prod → config/prod/)
+# Run: go run ./cmd/server/ -e prod
+
+server:
+  http:
+    addr: 0.0.0.0:8989
+    timeout: 30s
+  grpc:
+    addr: 0.0.0.0:50052
+    timeout: 30s
+data:
+  database:
+    enabled: true
+    driver: mysql
+    source: user:pass@tcp(mysql:3306)/app_db?charset=utf8mb4&parseTime=True&loc=Local
+    max_idle_conns: 10
+    max_open_conns: 100
+    conn_max_lifetime: 3600s
+  redis:
+    enabled: true
+    addr: redis:6379
+    password: ""
+    db: 0
+    dial_timeout_seconds: 5
+    read_timeout_seconds: 3
+    write_timeout_seconds: 3
+    pool_size: 50
+    min_idle_conns: 10
+  kafka:
+    enabled: true
+    brokers:
+      - kafka:9092
+    username: ""
+    password: ""
+    algorithm: ""
+  rabbitmq:
+    enabled: true
+    url: amqp://guest:guest@rabbitmq:5672/
+    exchange: my_exchange
+    exchange_type: direct
+    routing_key: my_routing_key
+    durable: true
+app:
+  auth:
+    domain_mark: ""
+    auth_token: "change-me-in-production"
+    private_key_path: config/certs/privateKey.pem
+    public_key_path: config/certs/publicKey.pem
+  rsa:
+    certs_dir: config/certs
+    key_bits: 2048
+  crawler:
+    shell_script: scripts/crawler.sh
+    output_dir: /var/data/crawler
+    api_host: http://127.0.0.1:8888

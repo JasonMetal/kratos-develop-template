@@ -1,0 +1,52 @@
+# BVT env (Gin: -e bvt → config/bvt/)
+# Run: go run ./cmd/server/ -e bvt
+
+server:
+  http:
+    addr: 0.0.0.0:8989
+    timeout: 15s
+  grpc:
+    addr: 0.0.0.0:50052
+    timeout: 15s
+data:
+  database:
+    enabled: false
+    driver: mysql
+    source: root:root@tcp(127.0.0.1:3306)/gin_db?charset=utf8&parseTime=True&loc=Local&timeout=10s
+    max_idle_conns: 10
+    max_open_conns: 100
+    conn_max_lifetime: 3600s
+  redis:
+    enabled: false
+    addr: 127.0.0.1:6379
+    password: ""
+    db: 0
+    dial_timeout_seconds: 5
+    read_timeout_seconds: 3
+    write_timeout_seconds: 3
+    pool_size: 50
+    min_idle_conns: 10
+  kafka:
+    enabled: false
+    brokers:
+      - 127.0.0.1:9092
+  rabbitmq:
+    enabled: false
+    url: amqp://guest:guest@127.0.0.1:5672/
+    exchange: bvt_exchange
+    exchange_type: direct
+    routing_key: bvt_routing_key
+    durable: true
+app:
+  auth:
+    domain_mark: ""
+    auth_token: "foobar386cb6d14ab7b5f6738f7fc1704cto"
+    private_key_path: config/certs/privateKey.pem
+    public_key_path: config/certs/publicKey.pem
+  rsa:
+    certs_dir: config/certs
+    key_bits: 2048
+  crawler:
+    shell_script: scripts/crawler.sh
+    output_dir: output
+    api_host: http://127.0.0.1:8888

@@ -1,0 +1,27 @@
+# Binaries
+bin/
+*.exe
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Local certs (generated)
+config/certs/*.pem
+config/certs/*.zip
+
+# Local config (may contain secrets)
+config/config.yaml
+config/local/
+config/bvt/
+config/test/
+config/prod/
+config/integration/
+
+# Dependencies
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db

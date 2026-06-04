@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package kratos.api.hello.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "kratos-develop-template/api/hello/v1;v1";
+
+// Hello service provides basic health check and greeting functionality.
+service Hello {
+  // Hello returns a greeting message.
+  rpc Hello (HelloRequest) returns (HelloReply) {
+    option (google.api.http) = {
+      get: "/test"
+    };
+  }
+}
+
+message HelloRequest {}
+
+message HelloReply {
+  string message = 1;
+}

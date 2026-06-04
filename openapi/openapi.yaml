@@ -1,0 +1,764 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /ping:
+        get:
+            tags:
+                - Health
+            summary: Gin-compatible health check (raw JSON string body)
+            operationId: Ping
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: string
+    /auth/test-auth:
+        get:
+            tags:
+                - Auth
+            operationId: Auth_TestAuth
+            parameters:
+                - name: domainMark
+                  in: query
+                  schema:
+                    type: string
+                - name: token
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.auth.v1.TestAuthReply'
+    /auth/{token}/{action}:
+        get:
+            tags:
+                - Auth
+            operationId: Auth_VerifyToken
+            parameters:
+                - name: token
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: action
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: domainMark
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.auth.v1.VerifyTokenReply'
+    /kafka/messages:
+        get:
+            tags:
+                - Kafka
+            description: FetchMessages fetches messages from a Kafka topic with pagination.
+            operationId: Kafka_FetchMessages
+            parameters:
+                - name: topic
+                  in: query
+                  schema:
+                    type: string
+                - name: partition
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: offset
+                  in: query
+                  schema:
+                    type: string
+                - name: page
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.kafka.v1.FetchMessagesReply'
+    /kafka/send:
+        post:
+            tags:
+                - Kafka
+            description: SendMessage sends a text message to a Kafka topic.
+            operationId: Kafka_SendMessage
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.kafka.v1.SendMessageRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.kafka.v1.SendMessageReply'
+    /kafka/send-json:
+        post:
+            tags:
+                - Kafka
+            description: SendJSON sends JSON data to a Kafka topic.
+            operationId: Kafka_SendJSON
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.kafka.v1.SendJSONRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.kafka.v1.SendJSONReply'
+    /kafka/topic-info:
+        get:
+            tags:
+                - Kafka
+            description: GetTopicInfo retrieves information about a Kafka topic.
+            operationId: Kafka_GetTopicInfo
+            parameters:
+                - name: topic
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.kafka.v1.GetTopicInfoReply'
+    /rabbitmq/health:
+        get:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_HealthCheck
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.HealthCheckReply'
+    /rabbitmq/queue/consume:
+        get:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_ConsumeMessages
+            parameters:
+                - name: queue
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.ConsumeMessagesReply'
+    /rabbitmq/queue/delete:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_DeleteQueue
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.DeleteQueueRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.DeleteQueueReply'
+    /rabbitmq/queue/info:
+        get:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_GetQueueInfo
+            parameters:
+                - name: queue
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.GetQueueInfoReply'
+    /rabbitmq/queue/peek:
+        get:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_PeekMessages
+            parameters:
+                - name: queue
+                  in: query
+                  schema:
+                    type: string
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.PeekMessagesReply'
+    /rabbitmq/queue/purge:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_PurgeQueue
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.PurgeQueueRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.PurgeQueueReply'
+    /rabbitmq/send:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_SendMessage
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendMessageRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendMessageReply'
+    /rabbitmq/send-batch:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_SendBatch
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendBatchRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendBatchReply'
+    /rabbitmq/send-direct:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_SendDirect
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendDirectRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendDirectReply'
+    /rabbitmq/send-exchange:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_SendToExchange
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendToExchangeRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendToExchangeReply'
+    /rabbitmq/send-fanout:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_SendFanout
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendFanoutRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendFanoutReply'
+    /rabbitmq/send-json:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_SendJSON
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendJSONRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendJSONReply'
+    /rabbitmq/send-task:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_SendTask
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendTaskRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendTaskReply'
+    /rabbitmq/send-topic:
+        post:
+            tags:
+                - RabbitMQ
+            operationId: RabbitMQ_SendTopic
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendTopicRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rabbitmq.v1.SendTopicReply'
+    /rsa/gen:
+        get:
+            tags:
+                - Rsa
+            operationId: Rsa_GenerateKeys
+            parameters:
+                - name: domainMark
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.rsa.v1.GenerateKeysReply'
+    /test:
+        get:
+            tags:
+                - Hello
+            description: Hello returns a greeting message.
+            operationId: Hello_Hello
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/kratos.api.hello.v1.HelloReply'
+components:
+    schemas:
+        kratos.api.auth.v1.TestAuthReply:
+            type: object
+            properties:
+                message:
+                    type: string
+        kratos.api.auth.v1.VerifyTokenReply:
+            type: object
+            properties:
+                id:
+                    type: integer
+                    format: uint32
+                description:
+                    type: string
+                result:
+                    type: boolean
+                nowTime:
+                    type: string
+        kratos.api.hello.v1.HelloReply:
+            type: object
+            properties:
+                message:
+                    type: string
+        kratos.api.kafka.v1.FetchMessagesReply:
+            type: object
+            properties:
+                messages:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/kratos.api.kafka.v1.KafkaMessage'
+                topic:
+                    type: string
+                partition:
+                    type: integer
+                    format: int32
+                pagination:
+                    $ref: '#/components/schemas/kratos.api.kafka.v1.Pagination'
+        kratos.api.kafka.v1.GetTopicInfoReply:
+            type: object
+            properties:
+                topic:
+                    type: string
+                partitions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/kratos.api.kafka.v1.PartitionInfo'
+        kratos.api.kafka.v1.KafkaMessage:
+            type: object
+            properties:
+                topic:
+                    type: string
+                partition:
+                    type: integer
+                    format: int32
+                offset:
+                    type: string
+                key:
+                    type: string
+                value:
+                    type: string
+                timestamp:
+                    type: string
+        kratos.api.kafka.v1.Pagination:
+            type: object
+            properties:
+                total:
+                    type: string
+                page:
+                    type: integer
+                    format: int32
+                lastPage:
+                    type: integer
+                    format: int32
+        kratos.api.kafka.v1.PartitionInfo:
+            type: object
+            properties:
+                partition:
+                    type: integer
+                    format: int32
+                oldestOffset:
+                    type: string
+                newestOffset:
+                    type: string
+                messageCount:
+                    type: string
+        kratos.api.kafka.v1.SendJSONReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.kafka.v1.SendJSONRequest:
+            type: object
+            properties:
+                topic:
+                    type: string
+                data:
+                    type: string
+        kratos.api.kafka.v1.SendMessageReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.kafka.v1.SendMessageRequest:
+            type: object
+            properties:
+                topic:
+                    type: string
+                message:
+                    type: string
+        kratos.api.rabbitmq.v1.ConsumeMessagesReply:
+            type: object
+            properties:
+                messages:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/kratos.api.rabbitmq.v1.QueueMessageItem'
+                count:
+                    type: integer
+                    format: int32
+        kratos.api.rabbitmq.v1.DeleteQueueReply:
+            type: object
+            properties:
+                deletedCount:
+                    type: integer
+                    format: int32
+        kratos.api.rabbitmq.v1.DeleteQueueRequest:
+            type: object
+            properties:
+                queue:
+                    type: string
+                ifUnused:
+                    type: boolean
+                ifEmpty:
+                    type: boolean
+        kratos.api.rabbitmq.v1.GetQueueInfoReply:
+            type: object
+            properties:
+                name:
+                    type: string
+                messages:
+                    type: integer
+                    format: int32
+                consumers:
+                    type: integer
+                    format: int32
+        kratos.api.rabbitmq.v1.HealthCheckReply:
+            type: object
+            properties:
+                healthy:
+                    type: boolean
+                message:
+                    type: string
+        kratos.api.rabbitmq.v1.PeekMessagesReply:
+            type: object
+            properties:
+                messages:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/kratos.api.rabbitmq.v1.QueueMessageItem'
+                count:
+                    type: integer
+                    format: int32
+        kratos.api.rabbitmq.v1.PurgeQueueReply:
+            type: object
+            properties:
+                purgedCount:
+                    type: integer
+                    format: int32
+        kratos.api.rabbitmq.v1.PurgeQueueRequest:
+            type: object
+            properties:
+                queue:
+                    type: string
+        kratos.api.rabbitmq.v1.QueueMessageItem:
+            type: object
+            properties:
+                body:
+                    type: string
+                contentType:
+                    type: string
+                routingKey:
+                    type: string
+                exchange:
+                    type: string
+                timestamp:
+                    type: string
+                redelivered:
+                    type: boolean
+                headers:
+                    type: object
+                    additionalProperties:
+                        type: string
+        kratos.api.rabbitmq.v1.SendBatchReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+                sentCount:
+                    type: integer
+                    format: int32
+        kratos.api.rabbitmq.v1.SendBatchRequest:
+            type: object
+            properties:
+                queueName:
+                    type: string
+                messages:
+                    type: array
+                    items:
+                        type: string
+        kratos.api.rabbitmq.v1.SendDirectReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.rabbitmq.v1.SendDirectRequest:
+            type: object
+            properties:
+                exchangeName:
+                    type: string
+                routingKey:
+                    type: string
+                message:
+                    type: string
+        kratos.api.rabbitmq.v1.SendFanoutReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.rabbitmq.v1.SendFanoutRequest:
+            type: object
+            properties:
+                exchangeName:
+                    type: string
+                message:
+                    type: string
+        kratos.api.rabbitmq.v1.SendJSONReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.rabbitmq.v1.SendJSONRequest:
+            type: object
+            properties:
+                queueName:
+                    type: string
+                data:
+                    type: string
+        kratos.api.rabbitmq.v1.SendMessageReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.rabbitmq.v1.SendMessageRequest:
+            type: object
+            properties:
+                queueName:
+                    type: string
+                message:
+                    type: string
+        kratos.api.rabbitmq.v1.SendTaskReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.rabbitmq.v1.SendTaskRequest:
+            type: object
+            properties:
+                queueName:
+                    type: string
+                taskName:
+                    type: string
+                payload:
+                    type: string
+        kratos.api.rabbitmq.v1.SendToExchangeReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.rabbitmq.v1.SendToExchangeRequest:
+            type: object
+            properties:
+                exchangeName:
+                    type: string
+                exchangeType:
+                    type: string
+                routingKey:
+                    type: string
+                message:
+                    type: string
+        kratos.api.rabbitmq.v1.SendTopicReply:
+            type: object
+            properties:
+                success:
+                    type: boolean
+        kratos.api.rabbitmq.v1.SendTopicRequest:
+            type: object
+            properties:
+                exchangeName:
+                    type: string
+                routingKey:
+                    type: string
+                message:
+                    type: string
+        kratos.api.rsa.v1.GenerateKeysReply:
+            type: object
+            properties:
+                message:
+                    type: string
+                zipPath:
+                    type: string
+tags:
+    - name: Auth
+    - name: Hello
+      description: Hello service provides basic health check and greeting functionality.
+    - name: Kafka
+      description: Kafka service provides message publishing and topic management.
+    - name: RabbitMQ
+    - name: Rsa

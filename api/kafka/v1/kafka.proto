@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package kratos.api.kafka.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "kratos-develop-template/api/kafka/v1;v1";
+
+// Kafka service provides message publishing and topic management.
+service Kafka {
+  // SendMessage sends a text message to a Kafka topic.
+  rpc SendMessage (SendMessageRequest) returns (SendMessageReply) {
+    option (google.api.http) = {
+      post: "/kafka/send"
+      body: "*"
+    };
+  }
+
+  // SendJSON sends JSON data to a Kafka topic.
+  rpc SendJSON (SendJSONRequest) returns (SendJSONReply) {
+    option (google.api.http) = {
+      post: "/kafka/send-json"
+      body: "*"
+    };
+  }
+
+  // FetchMessages fetches messages from a Kafka topic with pagination.
+  rpc FetchMessages (FetchMessagesRequest) returns (FetchMessagesReply) {
+    option (google.api.http) = {
+      get: "/kafka/messages"
+    };
+  }
+
+  // GetTopicInfo retrieves information about a Kafka topic.
+  rpc GetTopicInfo (GetTopicInfoRequest) returns (GetTopicInfoReply) {
+    option (google.api.http) = {
+      get: "/kafka/topic-info"
+    };
+  }
+}
+
+message SendMessageRequest {
+  string topic = 1;
+  string message = 2;
+}
+
+message SendMessageReply {
+  bool success = 1;
+}
+
+message SendJSONRequest {
+  string topic = 1;
+  string data = 2; // JSON string
+}
+
+message SendJSONReply {
+  bool success = 1;
+}
+
+message FetchMessagesRequest {
+  string topic = 1;
+  int32 partition = 2;
+  int64 offset = 3;
+  int32 page = 4;
+  int32 limit = 5;
+}
+
+message KafkaMessage {
+  string topic = 1;
+  int32 partition = 2;
+  int64 offset = 3;
+  string key = 4;
+  string value = 5;
+  int64 timestamp = 6;
+}
+
+message Pagination {
+  int64 total = 1;
+  int32 page = 2;
+  int32 last_page = 3;
+}
+
+message FetchMessagesReply {
+  repeated KafkaMessage messages = 1;
+  string topic = 2;
+  int32 partition = 3;
+  Pagination pagination = 4;
+}
+
+message GetTopicInfoRequest {
+  string topic = 1;
+}
+
+message PartitionInfo {
+  int32 partition = 1;
+  int64 oldest_offset = 2;
+  int64 newest_offset = 3;
+  int64 message_count = 4;
+}
+
+message GetTopicInfoReply {
+  string topic = 1;
+  repeated PartitionInfo partitions = 2;
+}

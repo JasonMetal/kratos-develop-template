@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package kratos.api.auth.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "kratos-develop-template/api/auth/v1;v1";
+
+service Auth {
+  rpc VerifyToken (VerifyTokenRequest) returns (VerifyTokenReply) {
+    option (google.api.http) = {
+      get: "/auth/{token}/{action}"
+    };
+  }
+  rpc TestAuth (TestAuthRequest) returns (TestAuthReply) {
+    option (google.api.http) = {
+      get: "/auth/test-auth"
+    };
+  }
+}
+
+message VerifyTokenRequest {
+  string domain_mark = 1;
+  string token = 2;
+  string action = 3;
+}
+
+message VerifyTokenReply {
+  uint32 id = 1;
+  string description = 2;
+  bool result = 3;
+  int64 now_time = 4;
+}
+
+message TestAuthRequest {
+  string domain_mark = 1;
+  string token = 2;
+}
+
+message TestAuthReply {
+  string message = 1;
+}

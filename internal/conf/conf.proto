@@ -1,0 +1,101 @@
+syntax = "proto3";
+
+package kratos_develop_template.internal.conf.v1;
+
+import "google/protobuf/duration.proto";
+
+option go_package = "kratos-develop-template/internal/conf;conf";
+
+// Bootstrap 是 Kratos 启动时加载的完整配置
+message Bootstrap {
+  Server server = 1;
+  Data data = 2;
+  App app = 3;
+}
+
+message App {
+  Auth    auth    = 1;
+  Rsa     rsa     = 2;
+  Crawler crawler = 3;
+}
+
+message Crawler {
+  string shell_script = 1;  // e.g. scripts/crawler.sh
+  string output_dir   = 2;  // crawler output files
+  string api_host     = 3;  // e.g. http://127.0.0.1:8888 (baidu/getAllTags, getDetail)
+}
+
+message Auth {
+  string domain_mark = 1;
+  string auth_token = 2;
+  string private_key_path = 3;
+  string public_key_path = 4;
+}
+
+message Rsa {
+  string certs_dir = 1;
+  int32 key_bits = 2;
+}
+
+message Server {
+  HTTP http = 1;
+  GRPC grpc = 2;
+}
+
+message HTTP {
+  string network = 1;    // tcp
+  string addr = 2;       // 0.0.0.0:8000
+  google.protobuf.Duration timeout = 3;
+}
+
+message GRPC {
+  string network = 1;    // tcp
+  string addr = 2;       // 0.0.0.0:9000
+  google.protobuf.Duration timeout = 3;
+}
+
+message Data {
+  Database database = 1;
+  Redis    redis    = 2;
+  Kafka    kafka    = 3;
+  RabbitMQ rabbitmq = 4;
+}
+
+message Database {
+  bool enabled = 1;               // false 时跳过连接（便于本地无 MySQL 启动）
+  string driver = 2;              // mysql
+  string source = 3;              // DSN
+  int32  max_idle_conns = 4;
+  int32  max_open_conns = 5;
+  google.protobuf.Duration conn_max_lifetime = 6;
+}
+
+message Redis {
+  bool enabled = 1;
+  string network = 2;             // tcp
+  string addr = 3;                // 127.0.0.1:6379
+  string password = 4;
+  int32  db = 5;
+  int32  dial_timeout_seconds = 6;
+  int32  read_timeout_seconds = 7;
+  int32  write_timeout_seconds = 8;
+  int32  pool_size = 9;
+  int32  min_idle_conns = 10;
+}
+
+message Kafka {
+  bool enabled = 1;
+  repeated string brokers = 2;    // ["127.0.0.1:9092"]
+  string username = 3;
+  string password = 4;
+  string algorithm = 5;           // PLAIN, SCRAM-SHA-256, SCRAM-SHA-512
+}
+
+message RabbitMQ {
+  bool enabled = 1;
+  string url = 2;                 // amqp://user:pass@host:port/vhost
+  string exchange = 3;
+  string exchange_type = 4;       // direct, topic, fanout, headers
+  string routing_key = 5;
+  bool durable = 6;
+}

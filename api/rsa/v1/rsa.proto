@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package kratos.api.rsa.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "kratos-develop-template/api/rsa/v1;v1";
+
+service Rsa {
+  rpc GenerateKeys (GenerateKeysRequest) returns (GenerateKeysReply) {
+    option (google.api.http) = {
+      get: "/rsa/gen"
+    };
+  }
+}
+
+message GenerateKeysRequest {
+  string domain_mark = 1;
+}
+
+message GenerateKeysReply {
+  string message = 1;
+  string zip_path = 2;
+}

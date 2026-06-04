@@ -1,0 +1,166 @@
+syntax = "proto3";
+
+package kratos.api.rabbitmq.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "kratos-develop-template/api/rabbitmq/v1;v1";
+
+service RabbitMQ {
+  rpc SendMessage (SendMessageRequest) returns (SendMessageReply) {
+    option (google.api.http) = { post: "/rabbitmq/send" body: "*" };
+  }
+  rpc SendJSON (SendJSONRequest) returns (SendJSONReply) {
+    option (google.api.http) = { post: "/rabbitmq/send-json" body: "*" };
+  }
+  rpc SendToExchange (SendToExchangeRequest) returns (SendToExchangeReply) {
+    option (google.api.http) = { post: "/rabbitmq/send-exchange" body: "*" };
+  }
+  rpc SendFanout (SendFanoutRequest) returns (SendFanoutReply) {
+    option (google.api.http) = { post: "/rabbitmq/send-fanout" body: "*" };
+  }
+  rpc SendDirect (SendDirectRequest) returns (SendDirectReply) {
+    option (google.api.http) = { post: "/rabbitmq/send-direct" body: "*" };
+  }
+  rpc SendTopic (SendTopicRequest) returns (SendTopicReply) {
+    option (google.api.http) = { post: "/rabbitmq/send-topic" body: "*" };
+  }
+  rpc SendTask (SendTaskRequest) returns (SendTaskReply) {
+    option (google.api.http) = { post: "/rabbitmq/send-task" body: "*" };
+  }
+  rpc SendBatch (SendBatchRequest) returns (SendBatchReply) {
+    option (google.api.http) = { post: "/rabbitmq/send-batch" body: "*" };
+  }
+  rpc HealthCheck (HealthCheckRequest) returns (HealthCheckReply) {
+    option (google.api.http) = { get: "/rabbitmq/health" };
+  }
+  rpc GetQueueInfo (GetQueueInfoRequest) returns (GetQueueInfoReply) {
+    option (google.api.http) = { get: "/rabbitmq/queue/info" };
+  }
+  rpc PeekMessages (PeekMessagesRequest) returns (PeekMessagesReply) {
+    option (google.api.http) = { get: "/rabbitmq/queue/peek" };
+  }
+  rpc ConsumeMessages (ConsumeMessagesRequest) returns (ConsumeMessagesReply) {
+    option (google.api.http) = { get: "/rabbitmq/queue/consume" };
+  }
+  rpc PurgeQueue (PurgeQueueRequest) returns (PurgeQueueReply) {
+    option (google.api.http) = { post: "/rabbitmq/queue/purge" body: "*" };
+  }
+  rpc DeleteQueue (DeleteQueueRequest) returns (DeleteQueueReply) {
+    option (google.api.http) = { post: "/rabbitmq/queue/delete" body: "*" };
+  }
+}
+
+message SendMessageRequest {
+  string queue_name = 1;
+  string message = 2;
+}
+message SendMessageReply { bool success = 1; }
+
+message SendJSONRequest {
+  string queue_name = 1;
+  string data = 2;
+}
+message SendJSONReply { bool success = 1; }
+
+message SendToExchangeRequest {
+  string exchange_name = 1;
+  string exchange_type = 2;
+  string routing_key = 3;
+  string message = 4;
+}
+message SendToExchangeReply { bool success = 1; }
+
+message SendFanoutRequest {
+  string exchange_name = 1;
+  string message = 2;
+}
+message SendFanoutReply { bool success = 1; }
+
+message SendDirectRequest {
+  string exchange_name = 1;
+  string routing_key = 2;
+  string message = 3;
+}
+message SendDirectReply { bool success = 1; }
+
+message SendTopicRequest {
+  string exchange_name = 1;
+  string routing_key = 2;
+  string message = 3;
+}
+message SendTopicReply { bool success = 1; }
+
+message SendTaskRequest {
+  string queue_name = 1;
+  string task_name = 2;
+  string payload = 3;
+}
+message SendTaskReply { bool success = 1; }
+
+message SendBatchRequest {
+  string queue_name = 1;
+  repeated string messages = 2;
+}
+message SendBatchReply {
+  bool success = 1;
+  int32 sent_count = 2;
+}
+
+message HealthCheckRequest {}
+message HealthCheckReply {
+  bool healthy = 1;
+  string message = 2;
+}
+
+message GetQueueInfoRequest {
+  string queue = 1;
+}
+message GetQueueInfoReply {
+  string name = 1;
+  int32 messages = 2;
+  int32 consumers = 3;
+}
+
+message PeekMessagesRequest {
+  string queue = 1;
+  int32 limit = 2;
+}
+message QueueMessageItem {
+  string body = 1;
+  string content_type = 2;
+  string routing_key = 3;
+  string exchange = 4;
+  int64 timestamp = 5;
+  bool redelivered = 6;
+  map<string, string> headers = 7;
+}
+message PeekMessagesReply {
+  repeated QueueMessageItem messages = 1;
+  int32 count = 2;
+}
+
+message ConsumeMessagesRequest {
+  string queue = 1;
+  int32 limit = 2;
+}
+message ConsumeMessagesReply {
+  repeated QueueMessageItem messages = 1;
+  int32 count = 2;
+}
+
+message PurgeQueueRequest {
+  string queue = 1;
+}
+message PurgeQueueReply {
+  int32 purged_count = 1;
+}
+
+message DeleteQueueRequest {
+  string queue = 1;
+  bool if_unused = 2;
+  bool if_empty = 3;
+}
+message DeleteQueueReply {
+  int32 deleted_count = 1;
+}

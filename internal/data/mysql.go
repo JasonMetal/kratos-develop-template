@@ -79,6 +79,9 @@ func maskDSN(dsn string) string {
 
 // CloseDB closes the database connection.
 func CloseDB(db *gorm.DB) {
+	if db == nil {
+		return
+	}
 	sqlDB, err := db.DB()
 	if err != nil {
 		return

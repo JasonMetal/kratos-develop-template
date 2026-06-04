@@ -50,8 +50,12 @@ kratos-develop-template/
 │   ├── middleware/        # 中间件
 │   └── conf/              # 配置定义 (protobuf 生成)
 │       └── conf.proto     # 配置结构体定义
-├── config/
-│   └── config.yaml        # 运行时配置
+├── configs/                # 多环境配置
+│   ├── config.yaml        # 运行时配置（不提交，可能含密钥）
+│   ├── config.example.yaml # 示例配置
+│   ├── local/             # 本地开发
+│   ├── prod/              # 生产环境
+│   └── integration/       # 集成测试
 ├── third_party/           # 第三方 proto 依赖
 ├── go.mod
 ├── go.sum
@@ -95,13 +99,13 @@ go build -o bin/server ./cmd/server/
 make generate && make wire && make build
 
 # 使用 kratos 工具运行（推荐，自动处理工作目录和热重载）
-kratos run -- -conf ./config -e local
-kratos run -- -conf ./config -e prod
+kratos run -- -conf ./configs -e local
+kratos run -- -conf ./configs -e prod
 
 # 直接运行二进制
-./bin/server -conf=./config
+./bin/server -conf=./configs
 
-# 指定环境配置（-e 或 --env，加载 config/{env}/config.yaml）
+# 指定环境配置（-e 或 --env，加载 configs/{env}/config.yaml）
 ./bin/server -e local
 ./bin/server -e prod
 
@@ -118,8 +122,8 @@ go build -o bin/task ./cmd/task/
 ./bin/task savePageDataCron -e prod --daemon       # 生产环境循环爬取
 
 # 使用 kratos run 运行 task
-kratos run -- -conf ./config -e local savePageData
-kratos run -- -conf ./config -e prod savePageDataCron --daemon
+kratos run -- -conf ./configs -e local savePageData
+kratos run -- -conf ./configs -e prod savePageDataCron --daemon
 ```
 
 默认 HTTP 端口 `8989`（与原 Gin 项目一致），Hello 接口：`GET http://127.0.0.1:8989/test`
@@ -128,7 +132,7 @@ kratos run -- -conf ./config -e prod savePageDataCron --daemon
 
 ```bash
 docker compose up -d
-cp config/config.example.yaml config/config.yaml   # 按需修改 enabled: true
+cp configs/config.example.yaml configs/config.yaml   # 按需修改 enabled: true
 ```
 
 ### 6. OpenAPI
@@ -160,7 +164,7 @@ $env:INTEGRATION_LEAVE_UP = "1"
 powershell -File scripts/integration-test.ps1
 ```
 
-集成测试使用独立配置目录 `config/integration/`（`kafka` / `rabbitmq` 均为 `enabled: true`），构建标签为 `integration`，日常 `go test ./...` 不会执行。
+集成测试使用独立配置目录 `configs/integration/`（`kafka` / `rabbitmq` 均为 `enabled: true`），构建标签为 `integration`，日常 `go test ./...` 不会执行。
 
 ### 8. 部署
 
@@ -184,23 +188,23 @@ docker run -p 8000:8000 -p 9000:9000 kratos-develop-template:latest
 
 | 环境 | 配置目录 | 说明 |
 |------|----------|------|
-| `local` | `config/local/` | 本地开发（默认） |
-| `bvt` | `config/bvt/` | 构建验证测试 |
-| `test` | `config/test/` | 测试环境 |
-| `prod` | `config/prod/` | 生产环境 |
-| `integration` | `config/integration/` | 集成测试（kafka/rabbitmq enabled） |
+| `local` | `configs/local/` | 本地开发（默认） |
+| `bvt` | `configs/bvt/` | 构建验证测试 |
+| `test` | `configs/test/` | 测试环境 |
+| `prod` | `configs/prod/` | 生产环境 |
+| `integration` | `configs/integration/` | 集成测试（kafka/rabbitmq enabled） |
 
 ```bash
 # 加载指定环境配置
 ./bin/server -e local
 ./bin/server -e prod
 ./bin/task -e local savePageData
-./bin/task -c /path/to/config -e test savePageDataCron --daemon
+./bin/task -c ./configs -e test savePageDataCron --daemon
 ```
 
 ### 配置项示例
 
-编辑 `config/config.yaml` 或对应环境的配置：
+编辑 `configs/config.yaml` 或对应环境的配置：
 
 ```yaml
 server:
